@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "BlogPost": {
+      "title": "BlogPost",
+      "type": "object",
+      "description": "An article or news entry for the studio blog.",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "slug": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "content": { "type": "string" },
+        "author": { "type": "string" },
+        "publishDate": { "type": "string", "format": "date-time" },
+        "coverImage": { "type": "string", "format": "uri" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["Published", "Draft"] }
+      },
+      "required": ["title", "slug", "content", "publishDate", "status"]
+    },
+    "HeroSlide": {
+      "title": "HeroSlide",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "label": { "type": "string" },
+        "image": { "type": "string" },
+        "order": { "type": "number" },
+        "status": { "type": "string", "enum": ["Published", "Draft"] }
+      }
+    },
+    "Service": {
+      "title": "Service",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "desc": { "type": "string" },
+        "image": { "type": "string" },
+        "order": { "type": "number" },
+        "status": { "type": "string", "enum": ["Active", "Development"] }
+      }
+    },
+    "PortfolioProject": {
+      "title": "PortfolioProject",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "location": { "type": "string" },
+        "mainCat": { "type": "string" },
+        "views": { "type": "number" },
+        "status": { "type": "string", "enum": ["Published", "Draft"] },
+        "assets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "url": { "type": "string" },
+              "tag": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "author": { "type": "string" },
+        "firm": { "type": "string" },
+        "text": { "type": "string" },
+        "stars": { "type": "number" }
+      }
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    },
+    "ClientInquiry": { 
+      "title": "ClientInquiry", 
+      "type": "object", 
+      "properties": {
+        "name": { "type": "string" },
+        "company": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["New", "In Progress", "Replied", "Archived"] }
+      },
+      "required": ["name", "email", "message"]
+    },
+    "ClientProject": { 
+      "title": "ClientProject", 
+      "type": "object", 
+      "properties": {
+        "client": { "type": "string" },
+        "project": { "type": "string" },
+        "phase": { "type": "string" },
+        "progress": { "type": "number" },
+        "deadline": { "type": "string" }
+      },
+      "required": ["client", "project", "phase", "progress"]
+    }
+  },
+  "auth": {
+    "providers": ["password", "anonymous"]
+  },
+  "firestore": {
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/backend/entities/BlogPost" },
+      "description": "Collection for blog articles."
+    },
+    "/heroSlides/{slideId}": {
+      "schema": { "$ref": "#/backend/entities/HeroSlide" },
+      "description": "Home page hero rotation content."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/backend/entities/Service" },
+      "description": "Studio service offerings."
+    },
+    "/portfolioProjects/{projectId}": {
+      "schema": { "$ref": "#/backend/entities/PortfolioProject" },
+      "description": "Showcase of completed architectural masterworks."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/backend/entities/Testimonial" },
+      "description": "Client endorsements."
+    },
+    "/teamMembers/{memberId}": {
+      "schema": { "$ref": "#/backend/entities/TeamMember" },
+      "description": "Studio artist profiles."
+    },
+    "/clientInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/backend/entities/ClientInquiry" },
+      "description": "Incoming leads from the contact form."
+    },
+    "/clientProjects/{projectId}": {
+      "schema": { "$ref": "#/backend/entities/ClientProject" },
+      "description": "Live project tracking data for clients."
+    }
+  }
+}

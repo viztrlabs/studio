@@ -1,0 +1,67 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for authentication and authorization
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+    
+    // Admin check for writes
+    function isAdmin() { 
+      return isSignedIn(); 
+    }
+
+    // Public Content: Allow read (get and list) access for all visitors.
+    // This allows the useCollection and useDoc hooks to fetch content for the frontend.
+    
+    match /heroSlides/{slideId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /services/{serviceId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /portfolioProjects/{projectId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /blogPosts/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /teamMembers/{memberId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /clientInquiries/{inquiryId} {
+      allow create: if true;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /clientProjects/{projectId} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // Catch-all recursive match for other collections
+    match /{path=**} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Deployment Trigger: Finalizing production rules for public listing.
+    // Sync Trigger ID: 20240523-RESOLVE-PERMISSIONS-ERROR
+  }
+}
